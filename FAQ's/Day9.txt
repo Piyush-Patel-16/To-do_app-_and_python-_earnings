@@ -1,0 +1,21 @@
+Q1: What are the pros and cons of if-elif-else and match-case?
+
+A: Match-case is generally faster. If you can use it, do so. However, match-case is more limited. It can only check if one value is equal to another. It cannot check if one value is less/greater than another, or other more complex conditions. For such advanced conditions, you should use if-elif-else.
+
+Q2: What does the in operator do?
+
+in is just another operator. For example, we have the "greater-than" operator that checks if the value on the left is greater than the value on the right.
+
+if 3 > 2:
+    print("Yes")
+Similarly, we have the in operator that checks if the value on the left is contained in the value on the right. For example:
+
+if "a" in "aaa":
+    print("Yes")
+And we can also use it with lists to check if the list contains a certain item:
+
+if "a" in ["a", "b", "c"]:
+    print("Yes")
+The in operator is also known as a "containment test", although this is a very technical term that almost no one uses.
+
+
