@@ -60,41 +60,48 @@ while True:
         break
         
     elif user_action.startswith("edit"):
+        try:    
             
-        number = int(user_action[5:])
-        
-        with open(fr"C:\Users\Aakash\Desktop\Ardit_Sulce Course\Todo_app\todos.txt","r") as file:
-            todos = file.readlines()
+            number = int(user_action[5:])
+            
+            with open(fr"C:\Users\Aakash\Desktop\Ardit_Sulce Course\Todo_app\todos.txt","r") as file:
+                todos = file.readlines()
     
-            if number > len(todos):
+                if number > len(todos):
                     print("Invalid number")
                 
-            else:
+                else:
                 
-                new_todo = input("Enter new todo:")
+                    new_todo = input("Enter new todo:")
                     
-                todos[number-1] = new_todo+'\n'
+                    todos[number-1] = new_todo+'\n'
                     
-                with open(fr"C:\Users\Aakash\Desktop\Ardit_Sulce Course\Todo_app\todos.txt","w") as file:
-                    file.writelines(todos)
-                    
-                
+                    with open(fr"C:\Users\Aakash\Desktop\Ardit_Sulce Course\Todo_app\todos.txt","w") as file:
+                        file.writelines(todos)
+                        
+        except ValueError:
+            print("Your command is not valid")  
+            continue 
+           # user_action = input("Type add, show, edit, complete or exit:").strip()  ----------> using these line is not ideal    what we can use is opposite of break i.e continue
+                      
                 
     elif user_action.startswith("complete"):
+        try:   
+            complete_todo = int(user_action[9:])
             
-        complete_todo = int(user_action[9:])
-            
-        with open(fr"C:\Users\Aakash\Desktop\Ardit_Sulce Course\Todo_app\todos.txt","r") as file:
-            todos = file.readlines()
+            with open(fr"C:\Users\Aakash\Desktop\Ardit_Sulce Course\Todo_app\todos.txt","r") as file:
+                todos = file.readlines()
                 
-        removed = todos.pop(complete_todo - 1)
+            removed = todos.pop(complete_todo - 1)
             
-        with open(fr"C:\Users\Aakash\Desktop\Ardit_Sulce Course\Todo_app\todos.txt","w") as file:
-            file.writelines(todos)
+            with open(fr"C:\Users\Aakash\Desktop\Ardit_Sulce Course\Todo_app\todos.txt","w") as file:
+                file.writelines(todos)
                 
-        message = f"Todo {removed.strip("\n)")} was completed" 
-            
-        print(message)  
+            message = f"Todo {removed.strip("\n)")} was completed" 
+            print(message)  
+        except IndexError: 
+            print("Enter a valid task number")   
+            continue
                 
     else:
             
