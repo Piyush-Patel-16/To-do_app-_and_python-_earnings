@@ -1,6 +1,15 @@
 # print("Hello world")
 # when ever we are writing a program we will follow input output workflow.
 
+def get_todos(filepath):
+    with open(filepath,"r") as file:
+            todos_local = file.readlines()
+    return todos_local
+
+def write_todos(filepath,todos_arg):
+    with  open(filepath,"w") as file:
+            file.writelines(todos_arg)
+
 while True: 
     # True is boolean data type which is used to create infinite loop
     
@@ -10,48 +19,36 @@ while True:
     
     # The case where match case fails if we are using in operator
     
- 
-        
+  
     #if "add" in user_action: # but this is having a problem 
     if user_action.startswith("add"):
         todo = user_action[4:].strip() + "\n"
             
-        # file = open(fr"C:\Users\Aakash\Desktop\Ardit_Sulce Course - Copy\Todo_app\todos.txt","r")
-           
-        with open(fr"C:\Users\Aakash\Desktop\Ardit_Sulce Course\Todo_app\todos.txt","r") as file:
-            todos= file.readlines()
-            todos.append(todo)
+        # file = open(fr"C:\Users\Aakash\Desktop\Ardit_Sulce Course - Copy\Todo_app\todos.txt","r")  
+        todos = get_todos(filepath=fr"C:\Users\Aakash\Desktop\Ardit_Sulce Course\Todo_app\todos.txt") 
+        todos.append(todo)
 
          #file = open(fr"C:\Users\Aakash\Desktop\Ardit_Sulce Course - Copy\Todo_app\todos.txt","w")
             
-        with  open(fr"C:\Users\Aakash\Desktop\Ardit_Sulce Course\Todo_app\todos.txt","w") as file:
-            file.writelines(todos)
+        write_todos(filepath=fr"C:\Users\Aakash\Desktop\Ardit_Sulce Course\Todo_app\todos.txt",todos_arg=todos)
                 
-
 
     elif user_action.startswith("show"):
             
-         #file = open(fr"C:\Users\Aakash\Desktop\Ardit_Sulce Course\Todo_app\todos.txt","r")
-            
-        with open(fr"C:\Users\Aakash\Desktop\Ardit_Sulce Course\Todo_app\todos.txt","r") as file:
-            todos = file.readlines()
+         #file = open(fr"C:\Users\Aakash\Desktop\Ardit_Sulce Course\Todo_app\todos.txt","r")  
+         todos = get_todos(fr"C:\Users\Aakash\Desktop\Ardit_Sulce Course\Todo_app\todos.txt")
             
             
-        #new_todos = []
-            
+        #new_todos = []   
         #for item in todos:
                 #new_item = item.strip('\n')
                 #new_todos.append(new_item)
-            
-        for index , i in enumerate(todos,start=1): # todos to new_todos
+         for index , i in enumerate(todos,start=1): # todos to new_todos
             i = i.strip("\n")
             print(index ,".",i)
                 
-        # Or could have done new_todos = [item.strip("\n") for item in todos]
-            
-                
+        # Or could have done new_todos = [item.strip("\n") for item in todos]       
         # print("Hello",index,i)
-          
         # index and i are variables and contain the last the last value that was contained by 
         # index and i and it gets printed
           
@@ -63,22 +60,15 @@ while True:
         try:    
             
             number = int(user_action[5:])
-            
-            with open(fr"C:\Users\Aakash\Desktop\Ardit_Sulce Course\Todo_app\todos.txt","r") as file:
-                todos = file.readlines()
+            todos = get_todos(fr"C:\Users\Aakash\Desktop\Ardit_Sulce Course\Todo_app\todos.txt")
     
-                if number > len(todos):
+            if number > len(todos):
                     print("Invalid number")
                 
-                else:
-                
-                    new_todo = input("Enter new todo:")
-                    
-                    todos[number-1] = new_todo+'\n'
-                    
-                    with open(fr"C:\Users\Aakash\Desktop\Ardit_Sulce Course\Todo_app\todos.txt","w") as file:
-                        file.writelines(todos)
-                        
+            else:
+                new_todo = input("Enter new todo:")    
+                todos[number-1] = new_todo+'\n'   
+                write_todos(fr"C:\Users\Aakash\Desktop\Ardit_Sulce Course\Todo_app\todos.txt",todos)                
         except ValueError:
             print("Your command is not valid")  
             continue 
@@ -88,20 +78,18 @@ while True:
     elif user_action.startswith("complete"):
         try:   
             complete_todo = int(user_action[9:])
-            
-            with open(fr"C:\Users\Aakash\Desktop\Ardit_Sulce Course\Todo_app\todos.txt","r") as file:
-                todos = file.readlines()
-                
+            todos = get_todos(fr"C:\Users\Aakash\Desktop\Ardit_Sulce Course\Todo_app\todos.txt")  
             removed = todos.pop(complete_todo - 1)
             
-            with open(fr"C:\Users\Aakash\Desktop\Ardit_Sulce Course\Todo_app\todos.txt","w") as file:
-                file.writelines(todos)
-                
-            message = f"Todo {removed.strip("\n)")} was completed" 
+            write_todos(fr"C:\Users\Aakash\Desktop\Ardit_Sulce Course\Todo_app\todos.txt",todos)   
+            message = f"Todo {removed.strip('\n')} was completed" 
             print(message)  
+            
         except IndexError: 
             print("Enter a valid task number")   
             continue
+        except ValueError:
+            print("Please enter a valid number")
                 
     else:
             
