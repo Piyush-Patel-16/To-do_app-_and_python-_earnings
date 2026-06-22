@@ -1,38 +1,30 @@
+from Modules.functions import get_todos,write_todos
+
+# from functions module we are importing get_todos and write_ todos
 # print("Hello world")
 # when ever we are writing a program we will follow input output workflow.
 
-def get_todos(filepath):
-    with open(filepath,"r") as file:
-            todos_local = file.readlines()
-    return todos_local
-
-def write_todos(filepath,todos_arg):
-    with  open(filepath,"w") as file:
-            file.writelines(todos_arg)
-
 while True: 
-    # True is boolean data type which is used to create infinite loop
     
+    # True is boolean data type which is used to create infinite loop
     # it is not a good practice to have variable declaratipon inside the while loop because it will create a new variable every time the loop runs and it will consume more memory.
  
     user_action = input("Type add, show, edit, complete or exit:").strip()
     
     # The case where match case fails if we are using in operator
-    
-  
     #if "add" in user_action: # but this is having a problem 
+    
     if user_action.startswith("add"):
         todo = user_action[4:].strip() + "\n"
-            
-        # file = open(fr"C:\Users\Aakash\Desktop\Ardit_Sulce Course - Copy\Todo_app\todos.txt","r")  
+        
+             # file = open(fr"C:\Users\Aakash\Desktop\Ardit_Sulce Course - Copy\Todo_app\todos.txt","r") 
+              
         todos = get_todos(filepath=fr"C:\Users\Aakash\Desktop\Ardit_Sulce Course\Todo_app\todos.txt") 
         todos.append(todo)
 
          #file = open(fr"C:\Users\Aakash\Desktop\Ardit_Sulce Course - Copy\Todo_app\todos.txt","w")
             
         write_todos(filepath=fr"C:\Users\Aakash\Desktop\Ardit_Sulce Course\Todo_app\todos.txt",todos_arg=todos)
-                
-
     elif user_action.startswith("show"):
             
          #file = open(fr"C:\Users\Aakash\Desktop\Ardit_Sulce Course\Todo_app\todos.txt","r")  
@@ -43,6 +35,8 @@ while True:
         #for item in todos:
                 #new_item = item.strip('\n')
                 #new_todos.append(new_item)
+                
+                
          for index , i in enumerate(todos,start=1): # todos to new_todos
             i = i.strip("\n")
             print(index ,".",i)
@@ -72,6 +66,8 @@ while True:
         except ValueError:
             print("Your command is not valid")  
             continue 
+        
+        
            # user_action = input("Type add, show, edit, complete or exit:").strip()  ----------> using these line is not ideal    what we can use is opposite of break i.e continue
                       
                 
@@ -104,11 +100,9 @@ print("Good bye!")
 
 
 # If we were to use False in place of True then pro,gram would not have run because False is used to create a loop which will not run at all.
-
 # if were to put list in inside the loop then it will create a new list every time and we will not be able to store the todos in the list.
  
 #user_prompt = "Enter a todo:"   
-
 #todo1 = input(user_prompt)
 #todo2 = input(user_prompt)
 #todo3 = input(user_prompt)
@@ -121,5 +115,4 @@ print("Good bye!")
 
 
 # dir(str) # it will show all the methods of the string data type.
-
 #help(str.method) # it will show the documentation of the string data type.
