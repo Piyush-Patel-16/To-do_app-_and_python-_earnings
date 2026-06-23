@@ -1,10 +1,16 @@
-from Modules.functions import get_todos,write_todos
+from functions import get_todos, write_todos
+# from Modules.functions import get_todos, write_todos
+from datetime import datetime
 
 # from functions module we are importing get_todos and write_ todos
 # print("Hello world")
 # when ever we are writing a program we will follow input output workflow.
 
+now = datetime.now().strftime("%d-%m-%y %H:%M:%S")
+
+print("It is",now)
 while True: 
+    
     
     # True is boolean data type which is used to create infinite loop
     # it is not a good practice to have variable declaratipon inside the while loop because it will create a new variable every time the loop runs and it will consume more memory.

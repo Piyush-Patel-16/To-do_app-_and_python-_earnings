@@ -1,0 +1,97 @@
+[
+    {
+        "question_text": "Who is a F1 driver?",
+        "alternatives": ["David Beckham", "Cristiano Ronaldo", "Lewis Hamilton", "Sachin Tendulkar"],
+        "correct_answer": 3
+    },
+    {
+        "question_text": "What is CR7 full name?",
+        "alternatives": ["Cristiano Kylian Ronaldo", "Cristiano Ronaldo de Lima", "Cristiano Ronaldo dos Santos Aveiro", "Cristiano Andres Ronaldo", "Cristiano Ronaldo"],
+        "correct_answer": 3
+    },
+    {
+        "question_text": "Who is the fastest man alive?",
+        "alternatives": ["Stephen Curry", "Usain Bolt", "Michael Phelps", "LeBron James"],
+        "correct_answer": 2
+    },
+    {
+        "question_text": "Who is the GOAT of football?",
+        "alternatives": ["Lionel Messi", "Cristiano Ronaldo", "Neymar Jr", "Kylian Mbappe"],
+        "correct_answer": 2
+    },
+    {
+        "question_text": "Who is the GOAT of basketball?",
+        "alternatives": ["Stephen Curry", "Kobe Bryant", "LeBron James", "Michael Jordan"],
+        "correct_answer": 4
+    },
+    {
+        "question_text": "Who is the GOAT of tennis?",
+        "alternatives": ["Roger Federer", "Novak Djokovic", "Rafael Nadal", "Serena Williams"],
+        "correct_answer": 3
+    },
+    {
+        "question_text": "Who is the GOAT of cricket?",
+        "alternatives": ["Virat Kohli", "Jacques Kallis", "Sachin Tendulkar", "Ricky Ponting"],
+        "correct_answer": 3
+    },
+    {
+        "question_text": "What is the capital of France?",
+        "alternatives": ["London", "Paris", "Berlin", "Madrid"],
+        "correct_answer": 2
+    },
+    {
+        "question_text": "What is the largest planet in our solar system?",
+        "alternatives": ["Saturn", "Mars", "Jupiter", "Earth"],
+        "correct_answer": 3
+    },
+    {
+        "question_text": "What is the chemical symbol for gold?",
+        "alternatives": ["Fe", "Ag", "Au", "Hg"],
+        "correct_answer": 3
+    },
+    {
+        "question_text": "What is the tallest mountain in the world?",
+        "alternatives": ["Kangchenjunga", "K2", "Lhotse", "Mount Everest"],
+        "correct_answer": 4
+    },
+    {
+        "question_text": "What is the currency of Japan?",
+        "alternatives": ["Euro", "Dollar", "Yen", "Pound"],
+        "correct_answer": 3
+    },
+    {
+        "question_text": "What is the largest ocean on Earth?",
+        "alternatives": ["Indian Ocean", "Atlantic Ocean", "Pacific Ocean", "Arctic Ocean"],
+        "correct_answer": 3
+    },
+    {
+        "question_text": "What is the smallest country in the world?",
+        "alternatives": ["Monaco", "San Marino", "Nauru", "Vatican City"],
+        "correct_answer": 4
+    },
+    {
+        "question_text": "What is the longest river in the world?",
+        "alternatives": ["Amazon River", "Nile River", "Yangtze River", "Mississippi River"],
+        "correct_answer": 2
+    },
+    {
+        "question_text": "What is the most spoken language in the world?",
+        "alternatives": ["Spanish", "English", "Hindi", "Mandarin Chinese"],
+        "correct_answer": 4
+    },
+    {
+        "question_text": "What is the largest desert in the world?",
+        "alternatives": ["Gobi Desert", "Sahara Desert", "Arabian Desert", "Kalahari Desert"],
+        "correct_answer": 2
+    },
+    {
+        "question_text": "What is the fastest land animal?",
+        "alternatives": ["Lion", "Tiger", "Cheetah", "Leopard"],
+        "correct_answer": 3
+    },
+    {
+        "question_text": "What is the largest mammal in the world?",
+        "alternatives": ["Giraffe", "Elephant", "Humpback Whale", "Blue Whale"],
+        "correct_answer": 4
+    }
+]
